@@ -309,6 +309,7 @@ a {
 .principle {
   display: grid;
   gap: 12px;
+  max-width: 34em;
   padding-top: 20px;
   border-top: 2px solid var(--accent);
 }

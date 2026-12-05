@@ -10,6 +10,16 @@ describe('Matrion site', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/deep tech/i)
   })
 
+  it('ends no title or subtitle with a period, keeping periods only between sentences', () => {
+    const { container } = render(<App />)
+    const titles = [...container.querySelectorAll('h1, h2, h3, .lede, .product-tagline')]
+    expect(titles.length).toBeGreaterThan(0)
+    for (const el of titles) {
+      expect(el.textContent?.trim(), 'title ends with a period').not.toMatch(/\.$/)
+    }
+    expect(container.querySelector('.lede')).toHaveTextContent(/scrutiny\. Three products/)
+  })
+
   it('shows the brand as a wordmark with no logo mark', () => {
     render(<App />)
     const brand = screen.getByRole('link', { name: /matrion home/i })
@@ -20,7 +30,7 @@ describe('Matrion site', () => {
   it('names the three products in the hero without describing each one', () => {
     render(<App />)
     const lede = screen.getByText(/three products/i, { selector: 'p' })
-    expect(lede).toHaveTextContent(/nivida ai, ai research and sutradhar\.$/i)
+    expect(lede).toHaveTextContent(/nivida ai, ai research and sutradhar$/i)
     expect(lede).not.toHaveTextContent(/procurement|search, discovery|life cycle/i)
   })
 
@@ -41,6 +51,15 @@ describe('Matrion site', () => {
     render(<App />)
     expect(screen.queryByRole('region', { name: /^product 0\d/i })).toBeNull()
     expect(screen.queryByRole('region', { name: /tender offices|deployment/i })).toBeNull()
+  })
+
+  it('keeps only the "Hard problems on purpose" principle under How we work', () => {
+    render(<App />)
+    const principles = screen.getByRole('region', { name: /^how we work$/i })
+    const titles = within(principles)
+      .getAllByRole('heading', { level: 3 })
+      .map((h) => h.textContent)
+    expect(titles).toEqual(['Hard problems on purpose'])
   })
 
   it('keeps the contact section to its label and email link', () => {

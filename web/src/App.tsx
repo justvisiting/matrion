@@ -29,14 +29,6 @@ const PRODUCTS = [
 
 const PRINCIPLES = [
   {
-    title: 'Every answer shows its source',
-    body: 'AI output is only useful if someone can check it. Our products tie each answer to the clause, passage or requirement it came from.',
-  },
-  {
-    title: 'People make the decisions',
-    body: 'Our systems draft, check and flag. The decisions stay with the officers, researchers and engineers who are accountable for them.',
-  },
-  {
     title: 'Hard problems on purpose',
     body: 'We choose problems where the stakes are high and the payoff is structural: procurement that stands up to audit, research at the speed of thought, and software delivery that is traceable end to end.',
   },
@@ -62,11 +54,11 @@ export default function App() {
         <div className="hero-body" id="top">
           <p className="eyebrow">Matrion · Deep tech</p>
           <h1>
-            Deep tech for <em>AI you can verify.</em>
+            Deep tech for <em>AI you can verify</em>
           </h1>
           <p className="lede">
             Matrion builds AI for work that has to stand up to scrutiny. Three products: <strong>Nivida AI</strong>,{' '}
-            <strong>AI Research</strong> and <strong>Sutradhar</strong>.
+            <strong>AI Research</strong> and <strong>Sutradhar</strong>
           </p>
           <div className="cta-row">
             <a className="btn btn-primary" href="#products">
@@ -84,7 +76,7 @@ export default function App() {
           <p className="section-label" id="products-label">
             Products
           </p>
-          <h2 className="section-title">Three products, one discipline: hard problems, done properly.</h2>
+          <h2 className="section-title">Three products, one discipline: hard problems, done properly</h2>
           <ul className="card-grid product-grid">
             {PRODUCTS.map((p) => (
               <li key={p.name} className="card product-card">
@@ -101,7 +93,7 @@ export default function App() {
           <p className="section-label" id="principles-label">
             How we work
           </p>
-          <h2 className="section-title">A deep tech company, built for hard problems.</h2>
+          <h2 className="section-title">A deep tech company, built for hard problems</h2>
           <div className="principles">
             {PRINCIPLES.map((p) => (
               <div key={p.title} className="principle">
