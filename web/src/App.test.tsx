@@ -10,14 +10,14 @@ describe('Matrion site', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/deep tech/i)
   })
 
-  it('calls out exactly three products: AutoNav, AI-powered research and Sutradhar', () => {
+  it('calls out exactly three products: Nivida AI, AI-powered research and Sutradhar', () => {
     render(<App />)
     const products = screen.getByRole('region', { name: /^products$/i })
     const names = within(products)
       .getAllByRole('heading', { level: 3 })
       .map((h) => h.textContent)
     expect(names).toHaveLength(3)
-    expect(names[0]).toMatch(/autonav/i)
+    expect(names[0]).toMatch(/nivida ai/i)
     expect(names[1]).toMatch(/ai.*research/i)
     expect(names[2]).toMatch(/sutradhar/i)
     for (const link of within(products).getAllByRole('link')) {
@@ -26,11 +26,40 @@ describe('Matrion site', () => {
     }
   })
 
-  it('presents AutoNav as GPS-denied navigation for drones', () => {
+  it('presents Nivida AI as AI-driven procurement that drafts, checks and evaluates but never decides', () => {
     render(<App />)
-    const autonav = screen.getByRole('region', { name: /product 01.*autonav/i })
-    expect(within(autonav).getByRole('heading', { level: 2 })).toHaveTextContent(/gps-denied navigation/i)
-    expect(autonav).toHaveTextContent(/drones/i)
+    const nivida = screen.getByRole('region', { name: /product 01.*nivida ai/i })
+    expect(within(nivida).getByRole('heading', { level: 2 })).toHaveTextContent(/ai-driven procurement/i)
+    expect(nivida).toHaveTextContent(/never approves, publishes or awards/i)
+    const steps = within(nivida)
+      .getAllByRole('heading', { level: 3 })
+      .map((h) => h.textContent)
+    for (const step of [/draft the tender/i, /check before publishing/i, /answer and amend/i, /screen and evaluate/i]) {
+      expect(steps.some((s) => step.test(s ?? '')), `missing step ${step}`).toBe(true)
+    }
+  })
+
+  it('lists every Nivida AI deployment option, including fully offline', () => {
+    render(<App />)
+    const nivida = screen.getByRole('region', { name: /product 01.*nivida ai/i })
+    const options = within(within(nivida).getByRole('list', { name: /deployment/i }))
+      .getAllByRole('listitem')
+      .map((li) => li.textContent)
+    for (const option of [/government cloud/i, /your own servers/i, /fully offline/i]) {
+      expect(options.some((o) => option.test(o ?? '')), `missing deployment option ${option}`).toBe(true)
+    }
+  })
+
+  it('explains how Nivida AI fits a tender office: your rules, GeM consistency, RTI and audit', () => {
+    render(<App />)
+    const office = screen.getByRole('region', { name: /nivida ai.*tender offices/i })
+    expect(office).toHaveTextContent(/GFR and CVC/)
+    const points = within(office)
+      .getAllByRole('heading', { level: 3 })
+      .map((h) => h.textContent)
+    for (const point of [/committee decides/i, /your rules/i, /gem form/i, /rti and audit/i]) {
+      expect(points.some((p) => point.test(p ?? '')), `missing point ${point}`).toBe(true)
+    }
   })
 
   it('presents the AI research product with search, discovery and conversation', () => {
@@ -78,14 +107,6 @@ describe('Matrion site', () => {
     expect(deployment).toHaveTextContent(/air-gapped/i)
   })
 
-  it('explains the navigation approach as a set of named techniques', () => {
-    render(<App />)
-    const approach = screen.getByRole('region', { name: /approach/i })
-    for (const technique of [/visual-inertial odometry/i, /terrain/i, /sensor fusion/i]) {
-      expect(within(approach).getByText(technique)).toBeInTheDocument()
-    }
-  })
-
   it('has in-page navigation to every section', () => {
     render(<App />)
     const nav = screen.getByRole('navigation', { name: /primary/i })
@@ -96,8 +117,9 @@ describe('Matrion site', () => {
     }
   })
 
-  it('renders the live navigation visualisation with an accessible description', () => {
-    render(<App />)
-    expect(screen.getByRole('img', { name: /gnss.*denied/i })).toBeInTheDocument()
+  it('no longer presents AutoNav or drone navigation anywhere', () => {
+    const { container } = render(<App />)
+    expect(container).not.toHaveTextContent(/autonav|drone|gnss|gps/i)
+    expect(screen.queryByRole('img', { name: /gnss/i })).toBeNull()
   })
 })

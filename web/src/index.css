@@ -6,13 +6,6 @@
   --text-dim: #8b95a7;
   --accent: #ffb547;
   --accent-ink: #1a1204;
-  --live: #3ddc97;
-
-  --viz-grid: rgba(139, 149, 167, 0.07);
-  --viz-landmark: rgba(139, 149, 167, 0.35);
-  --viz-tracked: #7cc4ff;
-  --viz-truth: rgba(231, 235, 242, 0.45);
-  --viz-fix: #3ddc97;
 
   --sans: 'IBM Plex Sans', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -31,13 +24,6 @@
     --text-dim: #5b6372;
     --accent: #c46a00;
     --accent-ink: #ffffff;
-    --live: #108a55;
-
-    --viz-grid: rgba(18, 21, 27, 0.06);
-    --viz-landmark: rgba(18, 21, 27, 0.3);
-    --viz-tracked: #1d6fd1;
-    --viz-truth: rgba(18, 21, 27, 0.4);
-    --viz-fix: #108a55;
 
     color-scheme: light;
   }
@@ -160,20 +146,10 @@ a {
 
 /* ---------- Hero ---------- */
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: center;
+.hero-body {
   max-width: var(--max);
   margin: 0 auto;
   padding: clamp(48px, 9vw, 112px) var(--gutter) clamp(56px, 8vw, 96px);
-}
-
-@media (max-width: 960px) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 .eyebrow,
@@ -189,6 +165,7 @@ a {
   font-size: clamp(2.3rem, 5.2vw, 4rem);
   font-weight: 400;
   margin: 18px 0 24px;
+  max-width: 14em;
 }
 
 .hero h1 em {
@@ -244,99 +221,6 @@ a {
 
 .btn-ghost:hover {
   border-color: var(--text-dim);
-}
-
-/* ---------- Visualisation ---------- */
-
-.viz {
-  position: relative;
-  margin: 0;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--bg-raised);
-  overflow: hidden;
-}
-
-.viz-canvas {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-}
-
-.viz-hud {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
-  backdrop-filter: blur(6px);
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  min-width: 170px;
-}
-
-.hud-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.hud-key {
-  color: var(--text-dim);
-}
-
-.hud-val {
-  font-variant-numeric: tabular-nums;
-}
-
-.hud-denied {
-  color: #ff5d5d;
-  font-weight: 500;
-}
-
-.viz-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  padding: 12px 14px;
-  border-top: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--text-dim);
-}
-
-.viz-legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.swatch {
-  display: inline-block;
-  width: 14px;
-  height: 2px;
-}
-
-.swatch-est {
-  background: var(--accent);
-}
-
-.swatch-truth {
-  background: repeating-linear-gradient(90deg, var(--viz-truth) 0 3px, transparent 3px 7px);
-}
-
-.swatch-feat {
-  width: 7px;
-  height: 7px;
-  border: 1px solid var(--viz-tracked);
-}
-
-.viz-note {
-  margin-left: auto;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
 }
 
 /* ---------- Sections ---------- */
@@ -404,12 +288,7 @@ a {
   background: var(--text-dim);
 }
 
-.dot-live {
-  background: var(--live);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--live) 22%, transparent);
-}
-
-/* Approach */
+/* Numbered lists */
 
 .approach-list {
   list-style: none;
@@ -449,7 +328,7 @@ a {
   color: var(--text-dim);
 }
 
-/* Applications */
+/* Cards */
 
 .card-grid {
   list-style: none;

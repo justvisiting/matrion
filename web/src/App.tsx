@@ -1,9 +1,8 @@
-import NavViz from './components/NavViz'
 import { CONTACT_EMAIL } from './config'
 
 const NAV = [
   { href: '#products', label: 'Products' },
-  { href: '#autonav', label: 'AutoNav' },
+  { href: '#nivida', label: 'Nivida AI' },
   { href: '#research', label: 'AI Research' },
   { href: '#sutradhar', label: 'Sutradhar' },
   { href: '#principles', label: 'How we work' },
@@ -13,10 +12,10 @@ const NAV = [
 const PRODUCTS = [
   {
     code: '01',
-    href: '#autonav',
-    name: 'AutoNav',
-    tagline: 'GPS-denied navigation for drones',
-    body: 'A navigation stack that keeps aircraft flying when satellite positioning is jammed, spoofed or simply out of reach.',
+    href: '#nivida',
+    name: 'Nivida AI',
+    tagline: 'AI-driven procurement for tenders',
+    body: 'From drafting the tender to evaluating the bids, with every answer showing the exact clause it came from.',
   },
   {
     code: '02',
@@ -101,55 +100,70 @@ const DEPLOYMENT = [
   { title: 'Public cloud', body: 'Run on public cloud infrastructure where your data policy permits it.' },
 ]
 
-const APPROACH = [
+const NIVIDA_STEPS = [
   {
     code: '01',
-    title: 'Visual-inertial odometry',
-    body: 'Downward and forward cameras track thousands of image features frame to frame. Fused with IMU pre-integration, they give high-rate relative motion, even when there is no signal to lock onto.',
+    title: 'Draft the tender',
+    body: 'Tender and contract documents drafted from your inputs and your own standard clauses.',
   },
   {
     code: '02',
-    title: 'Terrain-relative navigation',
-    body: 'Odometry drifts. We bound that drift by matching what the drone sees against onboard maps: orthoimagery, elevation models and semantic landmarks. Each match is an absolute fix.',
+    title: 'Check before publishing',
+    body: 'The full tender checked for contradictions and compliance before it goes out.',
   },
   {
     code: '03',
-    title: 'Multi-sensor fusion',
-    body: 'An error-state filter combines vision, inertial, barometric, magnetometer and range sensors, and carries an honest estimate of its own uncertainty that autonomy can act on.',
+    title: 'Answer and amend',
+    body: 'Vendor questions answered from your own records; correction notices issued, with every version tracked.',
   },
   {
     code: '04',
-    title: 'Integrity monitoring',
-    body: 'The system watches for GNSS spoofing and jamming and rejects inconsistent measurements. It degrades gracefully instead of failing silently when a sensor is lying.',
-  },
-  {
-    code: '05',
-    title: 'Edge-native compute',
-    body: 'The full stack is built to run in real time on low-SWaP embedded hardware, with no cloud link, no ground station dependency and no data leaving the aircraft.',
+    title: 'Screen and evaluate',
+    body: 'Automatic checks of who qualifies, and automatic comparison of technical and price bids.',
   },
 ]
 
-const APPLICATIONS = [
-  { title: 'Contested airspace', body: 'Keep flying when GNSS is jammed or spoofed.' },
-  { title: 'Indoor & underground', body: 'Warehouses, tunnels, mines and plant interiors where satellites never reach.' },
-  { title: 'Urban canyons', body: 'Multipath and occlusion between tall structures degrade fixes unpredictably.' },
-  { title: 'Infrastructure inspection', body: 'Close-proximity flight near bridges, towers and turbines that shadow the sky.' },
-  { title: 'Search & rescue', body: 'Dense canopy, ravines and disaster zones where positioning cannot be assumed.' },
-  { title: 'Remote & maritime', body: 'Long-range missions where navigation must hold for the whole sortie.' },
+const NIVIDA_DEPLOYMENT = ['Government cloud in India', 'Your own servers', 'Fully offline']
+
+const TENDER_OFFICE = [
+  {
+    title: 'The system prepares. The committee decides.',
+    body: 'It drafts, checks and flags; your officers and committee decide. The record shows the officer did the work, which is what a vigilance inquiry looks for.',
+  },
+  {
+    title: 'Your rules, not generic ones',
+    body: 'It checks against your own procurement manual, your approval limits, and GFR and CVC guidelines. Every flag names the rule it is based on.',
+  },
+  {
+    title: 'Works on the files you actually have',
+    body: 'Scanned, stamped, hand-noted. It reads them as they are, with no clean-up project before the first result.',
+  },
+  {
+    title: 'No integration needed to start',
+    body: 'Works on its own with your documents, read-only. Connecting it to SAP or GeM can come later, if you want it.',
+  },
+  {
+    title: 'Your GeM form and your tender document match',
+    body: 'Turnover limit, bid validity, contract period and deposit are checked across the GeM form, the tender document and every correction notice, so a vendor cannot find a mismatch before you do.',
+  },
+  {
+    title: 'Complaints, RTI and audit, answered from the record',
+    body: 'Answered in your format from the saved record, without calling the committee back. When the officer changes mid-tender, the reasoning stays with the file.',
+  },
 ]
 
 const PRINCIPLES = [
   {
-    title: 'First principles, then flight',
-    body: 'We start from estimation theory and the physics of the sensors, then prove it in the air. A demo that only works in simulation is not finished.',
+    title: 'Every answer shows its source',
+    body: 'AI output is only useful if someone can check it. Our products tie each answer to the clause, passage or requirement it came from.',
   },
   {
-    title: 'Measure everything',
-    body: 'Every claim is backed by logged flights against ground truth, and by error budgets we can defend.',
+    title: 'People make the decisions',
+    body: 'Our systems draft, check and flag. The decisions stay with the officers, researchers and engineers who are accountable for them.',
   },
   {
     title: 'Hard problems on purpose',
-    body: 'We choose problems where the science is still open and the payoff is structural: navigation without satellites, research at the speed of thought, and software delivery that is traceable end to end.',
+    body: 'We choose problems where the stakes are high and the payoff is structural: procurement that stands up to audit, research at the speed of thought, and software delivery that is traceable end to end.',
   },
 ]
 
@@ -173,27 +187,25 @@ export default function App() {
           </ul>
         </nav>
 
-        <div className="hero-grid" id="top">
-          <div className="hero-copy">
-            <p className="eyebrow">Matrion · Deep tech</p>
-            <h1>
-              Deep tech for <em>autonomy and intelligence.</em>
-            </h1>
-            <p className="lede">
-              Matrion builds the hard layers of autonomy and AI. Three products: <strong>AutoNav</strong>, GPS-denied
-              navigation for drones; <strong>AI Research</strong>, generative AI for search, discovery and
-              conversation; and <strong>Sutradhar</strong>, AI-assisted software development life cycle management.
-            </p>
-            <div className="cta-row">
-              <a className="btn btn-primary" href="#products">
-                See our products
-              </a>
-              <a className="btn btn-ghost" href="#contact">
-                Work with us
-              </a>
-            </div>
+        <div className="hero-body" id="top">
+          <p className="eyebrow">Matrion · Deep tech</p>
+          <h1>
+            Deep tech for <em>AI you can verify.</em>
+          </h1>
+          <p className="lede">
+            Matrion builds AI for work that has to stand up to scrutiny. Three products: <strong>Nivida AI</strong>,
+            AI-driven procurement for public sector tenders; <strong>AI Research</strong>, generative AI for search,
+            discovery and conversation; and <strong>Sutradhar</strong>, AI-assisted software development life cycle
+            management.
+          </p>
+          <div className="cta-row">
+            <a className="btn btn-primary" href="#products">
+              See our products
+            </a>
+            <a className="btn btn-ghost" href="#contact">
+              Work with us
+            </a>
           </div>
-          <NavViz />
         </div>
       </header>
 
@@ -218,61 +230,54 @@ export default function App() {
           </ul>
         </section>
 
-        <section id="autonav" className="section focus" aria-labelledby="autonav-label">
-          <p className="section-label" id="autonav-label">
-            Product 01 · AutoNav
+        <section id="nivida" className="section focus" aria-labelledby="nivida-label">
+          <p className="section-label" id="nivida-label">
+            Product 01 · Nivida AI
           </p>
           <div className="focus-grid">
-            <h2>GPS-denied navigation for drones</h2>
+            <h2>AI-driven procurement, from drafting the tender to evaluating the bids</h2>
             <div className="focus-body">
               <p>
-                Almost every drone flying today trusts GNSS for position. That signal is weak, it is easy to jam or
-                spoof, and it disappears indoors, underground, under canopy and between buildings. When it goes, most
-                aircraft either drift, land or fall.
+                A tender runs to about two hundred pages, written by different teams and signed by one officer. Once it
+                is published, every answer to a vendor question must match every other answer, and one fix means a
+                correction notice and a new deadline. Once the bids are in, any vendor who loses can complain, ask for
+                the records or go to the auditors, sometimes years later, when a different officer holds the file.
               </p>
               <p>
-                We are building a navigation stack that does not need it. It estimates the drone's position from what
-                the aircraft can sense for itself, bounds the error against maps of the world, and knows how confident
-                it should be at every moment.
+                Nivida AI takes the checking, the drafting of replies and the record-keeping off the officer's desk, and
+                every answer shows the exact clause it came from. It never approves, publishes or awards anything: the
+                decision stays with your officers and committee.
               </p>
-              <ul className="status-list" aria-label="Programme status">
-                <li>
-                  <span className="dot dot-live" aria-hidden="true" /> Active R&amp;D programme
-                </li>
-                <li>
-                  <span className="dot" aria-hidden="true" /> Open to flight-test and integration partners
-                </li>
+              <ul className="status-list" aria-label="Deployment">
+                {NIVIDA_DEPLOYMENT.map((d) => (
+                  <li key={d}>
+                    <span className="dot" aria-hidden="true" /> {d}
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
-        </section>
-
-        <section id="approach" className="section" aria-labelledby="approach-label">
-          <p className="section-label" id="approach-label">
-            AutoNav · Approach
-          </p>
-          <h2 className="section-title">Five layers, one estimate you can trust.</h2>
-          <ol className="approach-list">
-            {APPROACH.map((a) => (
-              <li key={a.code} className="approach-item">
-                <span className="approach-code">{a.code}</span>
-                <h3>{a.title}</h3>
-                <p>{a.body}</p>
+          <ol className="approach-list feature-grid">
+            {NIVIDA_STEPS.map((step) => (
+              <li key={step.code} className="approach-item">
+                <span className="approach-code">{step.code}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
               </li>
             ))}
           </ol>
         </section>
 
-        <section id="applications" className="section" aria-labelledby="applications-label">
-          <p className="section-label" id="applications-label">
-            AutoNav · Applications
+        <section id="tender-office" className="section" aria-labelledby="tender-office-label">
+          <p className="section-label" id="tender-office-label">
+            Nivida AI · Built for tender offices
           </p>
-          <h2 className="section-title">Where satellites can't be trusted.</h2>
+          <h2 className="section-title">Built for how tender offices really work.</h2>
           <ul className="card-grid">
-            {APPLICATIONS.map((a) => (
-              <li key={a.title} className="card">
-                <h3>{a.title}</h3>
-                <p>{a.body}</p>
+            {TENDER_OFFICE.map((t) => (
+              <li key={t.title} className="card">
+                <h3>{t.title}</h3>
+                <p>{t.body}</p>
               </li>
             ))}
           </ul>
@@ -371,7 +376,7 @@ export default function App() {
           </p>
           <h2 className="section-title">Building something hard?</h2>
           <p className="contact-body">
-            For AutoNav, we want to hear from operators, airframe makers and integrators flying in denied environments.
+            For Nivida AI, we want to hear from public sector enterprises and government departments that run tenders.
             For AI Research, from research teams, labs and R&amp;D organisations drowning in literature. For Sutradhar,
             from engineering organisations that need traceable, auditable software delivery, including on-premise and
             air-gapped.
@@ -384,7 +389,7 @@ export default function App() {
 
       <footer className="footer">
         <span>© {new Date().getFullYear()} Matrion LLP · Bengaluru</span>
-        <span className="footer-mono">DEEP TECH · AUTONOMY · AI</span>
+        <span className="footer-mono">DEEP TECH · APPLIED AI</span>
       </footer>
     </>
   )
