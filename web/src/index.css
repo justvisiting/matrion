@@ -106,19 +106,6 @@ a {
   font-size: 1.05rem;
 }
 
-.brand-mark {
-  width: 26px;
-  height: 26px;
-}
-
-.brand-mark path {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2.6;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
 .topnav ul {
   display: flex;
   gap: 28px;
@@ -239,93 +226,12 @@ a {
   max-width: 20em;
 }
 
-.focus-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: clamp(28px, 5vw, 72px);
-  margin-top: 20px;
-}
-
-@media (max-width: 860px) {
-  .focus-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.focus h2 {
-  font-size: clamp(2rem, 4.4vw, 3.4rem);
-  font-weight: 400;
-}
-
-.focus-body {
-  display: grid;
-  gap: 18px;
-  color: var(--text-dim);
-  font-size: 1.05rem;
-}
-
-.status-list {
-  list-style: none;
-  padding: 0;
-  margin: 8px 0 0;
-  display: grid;
-  gap: 8px;
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  color: var(--text);
-}
-
-.status-list li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--text-dim);
-}
-
 /* Numbered lists */
-
-.approach-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  border-top: 1px solid var(--line);
-}
-
-.approach-item {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 0.9fr) minmax(0, 1.4fr);
-  gap: 24px;
-  align-items: baseline;
-  padding: 28px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-@media (max-width: 760px) {
-  .approach-item {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-}
 
 .approach-code {
   font-family: var(--mono);
   font-size: 0.8rem;
   color: var(--accent);
-}
-
-.approach-item h3 {
-  font-size: 1.25rem;
-}
-
-.approach-item p {
-  color: var(--text-dim);
 }
 
 /* Cards */
@@ -392,38 +298,6 @@ a {
   font-size: 1.05rem;
 }
 
-.product-link {
-  font-family: var(--mono);
-  font-size: 0.85rem;
-  color: var(--accent);
-  text-decoration: none;
-  margin-top: 6px;
-}
-
-.product-link:hover {
-  text-decoration: underline;
-}
-
-.feature-grid {
-  margin-top: clamp(36px, 5vw, 56px);
-}
-
-.deploy-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-@media (max-width: 960px) {
-  .deploy-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 560px) {
-  .deploy-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* Principles */
 
 .principles {
@@ -449,11 +323,8 @@ a {
 
 /* Contact */
 
-.contact-body {
-  color: var(--text-dim);
-  font-size: 1.05rem;
-  max-width: 34em;
-  margin: -24px 0 32px;
+.contact .btn {
+  margin-top: 24px;
 }
 
 /* Footer */
@@ -477,6 +348,3 @@ a {
   font-size: 0.72rem;
 }
 
-.nowrap {
-  white-space: nowrap;
-}

@@ -13,5 +13,5 @@ Marketing site for **Matrion** (https://matrion.in), a deep tech company (Matrio
 - `npm test` — Vitest + Testing Library; JUnit written to `web/reports/junit.xml`.
 
 ## Rules
-- Tests first: the specs in `src/App.test.tsx` pin the content contract (brand, deep-tech positioning, exactly three products — Nivida AI (procurement: steps, deployment, tender-office fit), AI Research (search, discovery, conversation) and Sutradhar (SDLC capabilities + deployment options) — no AutoNav/drone copy remains, and nav anchors resolve).
+- Tests first: the specs in `src/App.test.tsx` pin the content contract (brand, deep-tech positioning, exactly three products — Nivida AI, AI Research and Sutradhar — named in the hero without per-product descriptions and shown only as short cards with no per-product detail sections; no AutoNav/drone copy remains, and nav anchors resolve).
 - Copy must not claim performance numbers, customers or milestones that haven't been confirmed.
