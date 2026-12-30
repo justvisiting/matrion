@@ -1546,6 +1546,304 @@ dd select {
     margin-left: auto;
   }
 }
+
+/* Role dashboards and application register */
+.viewtabs,
+.chartnote,
+.sourcefoot,
+.sources .textbtn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.viewtabs {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--gap);
+}
+.viewtabs .tabs {
+  margin: 0 0 -1px;
+  border: 0;
+}
+.viewtabs > .textbtn {
+  margin-bottom: 6px;
+}
+.execmetrics .metriclabel > svg {
+  margin-left: auto;
+  color: #8a98b0;
+}
+.execmetrics .metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.execmetrics .metriclabel {
+  width: 100%;
+}
+.execmetrics small {
+  font-weight: 500;
+  color: #71819a;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+.execmetrics .sub {
+  font-size: 12px;
+  color: var(--mute);
+  line-height: 1.45;
+}
+.execcharts,
+.frameworks,
+.sources,
+.years {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+.cov,
+.stages,
+.milestones {
+  padding: 21px 23px 17px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cov > p,
+.stages > p,
+.milestones > p {
+  font-size: 12px;
+  margin-top: 5px;
+}
+.cov .breakdown {
+  padding: 16px 0;
+  gap: 5%;
+}
+.cov .ring {
+  width: 42%;
+  max-width: 181px;
+}
+.cov .key {
+  max-width: 212px;
+}
+.chartnote {
+  font-size: 12px;
+  color: #596b87;
+  padding-top: 14px;
+  border-top: 1px solid #e9edf5;
+  min-height: 34px;
+}
+.chartnote .textbtn {
+  font-size: 12px;
+}
+.chartnote > svg {
+  color: var(--blue);
+}
+.stages .chartnote > svg {
+  color: var(--green);
+}
+.stageset {
+  display: grid;
+  flex: 1;
+  padding: 16px 0;
+  gap: 4px;
+}
+.stage {
+  display: grid;
+  grid-template-columns: 105px 1fr 30px 34px;
+  gap: 12px;
+  text-align: left;
+  font-size: 13px;
+  border-radius: 6px;
+  padding: 6px 0;
+}
+.stage:hover {
+  color: var(--blue);
+  background: #f8faff;
+}
+.stage b,
+.stage span:last-child {
+  text-align: right;
+}
+.stage span:last-child {
+  font-size: 12px;
+  color: var(--mute);
+}
+.track,
+.track i {
+  display: block;
+  border-radius: 6px;
+  height: 10px;
+  background: #eef2fa;
+}
+.milestones {
+  margin-top: var(--gap);
+}
+.years,
+.frameworks {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.years {
+  margin: 21px 0 4px;
+  gap: 0;
+}
+.years div {
+  border-top: 2px solid #d7e1ff;
+  position: relative;
+  padding: 14px 6px 0 0;
+}
+.years div:before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 4px white;
+}
+.years b {
+  color: var(--blue);
+}
+.years p {
+  margin-top: 5px;
+  font-size: 12px;
+}
+.heading {
+  margin: 25px 0 16px;
+}
+.frameworks .box,
+.sources .box {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 9px;
+}
+.frameworks strong,
+.sources strong {
+  margin-top: 0;
+  font-size: 22px;
+}
+.sources .textbtn {
+  margin-top: auto;
+  padding-top: 14px;
+}
+.sourcefoot {
+  padding: 16px 22px;
+  justify-content: flex-end;
+  font-size: 12px;
+  color: var(--mute);
+}
+@media (max-height: 940px) {
+  #wave {
+    display: none;
+  }
+}
+@media (max-width: 1190px) {
+  .stage {
+    gap: 7px;
+    font-size: 12px;
+  }
+  .cov,
+  .stages,
+  .milestones {
+    padding: 16px;
+  }
+  .cov .key button {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .execmetrics .metriclabel > svg {
+    display: none;
+  }
+}
+@media (max-width: 990px) {
+  .execcharts {
+    grid-template-columns: 1fr;
+  }
+  .execmetrics .metriclabel {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .execmetrics .tint {
+    width: 24px;
+    height: 24px;
+  }
+  .frameworks .box strong {
+    font-size: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .frameworks,
+  .sources,
+  .years {
+    grid-template-columns: 1fr;
+  }
+  .years {
+    gap: 16px;
+  }
+  .viewtabs {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+  .viewtabs .tabs {
+    gap: 16px;
+    max-width: 100%;
+    font-size: 12px;
+  }
+  .viewtabs > .textbtn {
+    font-size: 12px;
+    margin: 0;
+  }
+  .execmetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .execmetrics .metriclabel {
+    flex-wrap: wrap;
+  }
+  .execmetrics .sub {
+    font-size: 11px;
+  }
+  .execmetrics .metric {
+    gap: 4px;
+  }
+  .cov .line,
+  .stages .line,
+  .milestones .line,
+  .cardhead,
+  .heading {
+    flex-wrap: wrap;
+  }
+  .cov .breakdown {
+    flex-direction: row;
+  }
+  .cov .ring p {
+    font-size: 10px;
+  }
+}
+@media (max-width: 400px) {
+  .stage {
+    grid-template-columns: 96px 1fr 24px 30px;
+    gap: 5px;
+    font-size: 11px;
+  }
+  .cov .key button {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .cov .ring {
+    width: 39%;
+  }
+  .cov .ring p {
+    font-size: 9px;
+  }
+  .viewtabs .tabs {
+    gap: 10px;
+  }
+  .viewtabs .tabs button {
+    font-size: 12px;
+  }
+}
 </style>
 </head>
 <body>
@@ -1623,6 +1921,7 @@ const icons = {
   [
     "Workspace",
     ["Overview", "layout-dashboard"],
+    ["Onboarding", "server"],
     ["Inventory", "boxes"],
     ["Scans", "scan-line"],
     ["Findings", "shield-alert"],
@@ -1985,7 +2284,7 @@ function pill(s) {
     ? "rose"
     : ["High", "Partial", "In progress", "Review"].includes(s)
       ? "amber"
-      : ["Available", "Ready", "Complete", "Active", "Approved"].includes(s)
+      : ["Available", "Ready", "Complete", "Active", "Approved", "Verified", "Fully scanned"].includes(s)
         ? "green"
         : ["Pending", "Planned"].includes(s)
           ? "blue"
@@ -2024,7 +2323,7 @@ function shell() {
     )
     .join("");
   $("#isolation").innerHTML =
-    icon("shield-check", 20) + "<div>Air-gapped<span>Local instance</span></div><i></i>";
+    icon("shield-check", 20) + "<div>Browser demo<span>Sample data</span></div><i></i>";
   $("#top").innerHTML =
     btn("toggle", icon("panel-left", 19), "iconbtn", "Toggle sidebar") +
     '<i class="sep"></i>' +
@@ -2066,6 +2365,11 @@ $("#wave").innerHTML = Array.from(
 function go(name, subset = "All") {
   modal.close();
   page = name;
+  if (name === "Onboarding") {
+    sourcePage = 0;
+    coverageFilter = "All";
+    sourceTab = "Sources";
+  }
   filter = subset;
   q = "";
   num = 0;
@@ -2165,7 +2469,7 @@ function metrics() {
     ],
     [
       "shield-check",
-      "Migration ready",
+      "Readiness cleared",
       "64%",
       "9 pp",
       "Migration plan",
@@ -2261,7 +2565,7 @@ function trendChart() {
       .join("") +
     "</select>" +
     icon("chevron-down", 14) +
-    '</label></div><div class="legend"><span><i></i>Assessed</span><span><i></i>Migration ready</span></div><div class="plot" aria-label="Latest readiness assessment 93 percent, migration ready 64 percent">' +
+    '</label></div><div class="legend"><span><i></i>Assessed</span><span><i></i>Readiness cleared</span></div><div class="plot" aria-label="Latest readiness assessment 93 percent, readiness cleared 64 percent">' +
     [100, 75, 50, 25, 0]
       .map((v) => '<div class="gridline" style="top:' + (100 - v) + '%"><span>' + v + "%</span></div>")
       .join("") +
@@ -2357,7 +2661,6 @@ function findings(ids) {
 }
 function dashboard() {
   return (
-    title("Quantum readiness", icon("clock-3", 14) + "Last scan " + last, exportBtn() + scanBtn()) +
     metrics() +
     '<div class="charts">' +
     trendChart() +
@@ -2376,7 +2679,27 @@ function tabs(items, key, active) {
     "</div>"
   );
 }
-const status = (i) => (i < 12 ? "In progress" : i < 37 ? "Planned" : i < 119 ? "Ready" : "Pending");
+const status = (i) =>
+  i < 12
+    ? "In progress"
+    : i < 49
+      ? "Planned"
+      : i < 91
+        ? "Ready"
+        : i < 97
+          ? "Migrated"
+          : i < 119
+            ? "Verified"
+            : "Pending";
+const bankTarget = (i) =>
+  ({
+    "In progress": "Dec 2027",
+    Planned: "Jun 2028",
+    Ready: "Jun 2028",
+    Migrated: "Apr 2027",
+    Verified: "Complete",
+    Pending: "Not set",
+  })[status(i)];
 const life = (i) => sample[i]?.[5] || [3, 5, 7, 10][i % 4] + " years";
 const shown = (s) => s.toLowerCase().includes(q.toLowerCase().trim());
 const indices = systems.map((_, i) => i);
@@ -2389,7 +2712,7 @@ function records() {
     ? ["Critical", "High"]
     : isAssets
       ? algorithms.map((a) => a[0])
-      : ["In progress", "Planned", "Ready", "Pending"];
+      : ["In progress", "Planned", "Ready", "Migrated", "Verified", "Pending"];
   let ids = priority
     ? sample.flatMap((r, i) =>
         (filter === "All" || filter === r[2]) && shown(r.join(" ") + " " + people[i % 6]) ? [i] : [],
@@ -2425,15 +2748,7 @@ function records() {
                 "<b>" + systems[i] + "</b>",
                 owner(i),
                 life(i),
-                migration
-                  ? status(i) === "Ready"
-                    ? "Completed"
-                    : status(i) === "Pending"
-                      ? "Not set"
-                      : i < 12
-                        ? "Dec 2027"
-                        : "Jun 2028"
-                  : assets.filter((a) => a.index === i).length,
+                migration ? bankTarget(i) : assets.filter((a) => a.index === i).length,
                 pill(status(i)),
               ],
               "system:" + i,
@@ -2446,7 +2761,7 @@ function records() {
       priority
         ? "12 open findings across 12 systems"
         : migration
-          ? "82 of 128 systems ready for migration · 9 pending assessment"
+          ? "82 cleared for migration · 28 migrated · 22 verified"
           : "128 systems · 2,846 cryptographic assets",
       priority
         ? exportBtn()
@@ -2703,7 +3018,7 @@ function simplePage() {
       '<section class="card box">' +
       details([
         ["Workspace", "Meridian Bank"],
-        ["Environment", "Air-gapped demo"],
+        ["Environment", "Browser demo"],
         ["Data pack", "India v1.2"],
         ["Time zone", "India Standard Time"],
         [
@@ -2749,7 +3064,7 @@ function simplePage() {
       ],
       [
         "How is readiness measured?",
-        "Assessed is the percentage of systems with a recorded assessment. Migration ready counts systems marked ready out of all 128. Changes in these rates are shown in percentage points (pp).",
+        "Assessed is the percentage of systems with a recorded assessment. Readiness cleared includes all systems approved to migrate, including completed migrations, out of 128 scanned. Changes in these rates are shown in percentage points (pp).",
       ],
     ]
       .map(([a, b]) => "<details><summary>" + a + "</summary><p>" + b + "</p></details>")
@@ -2760,12 +3075,14 @@ function simplePage() {
 function render() {
   main.innerHTML =
     page === "Overview"
-      ? dashboard()
-      : ["Inventory", "Findings", "Migration plan"].includes(page)
-        ? records()
-        : page === "SETU readiness"
-          ? setu()
-          : simplePage();
+      ? overview()
+      : page === "Onboarding"
+        ? onboarding()
+        : ["Inventory", "Findings", "Migration plan"].includes(page)
+          ? records()
+          : page === "SETU readiness"
+            ? setu()
+            : simplePage();
   document.title = page + " · QScope";
 }
 function details(lines) {
@@ -2816,19 +3133,10 @@ function showDetails(k, i) {
       pill(status(i)) +
         details([
           ["Owner", owner(i)],
-          ["CMDB reference", "SYS-" + (1000 + i)],
+          ["CMDB reference", btn("entry:" + i, "SYS-" + (1000 + i), "textbtn")],
           ["Data shelf life", life(i)],
           ["Crypto assets", assets.filter((a) => a.index === i).length],
-          [
-            "Next milestone",
-            status(i) === "Ready"
-              ? "Ready for rollout"
-              : status(i) === "Pending"
-                ? "Assessment required"
-                : i < 12
-                  ? "Dec 2027"
-                  : "Jun 2028",
-          ],
+          ["Bank target", bankTarget(i)],
         ]) +
         (r ? "<p>" + r[6] + "</p>" : ""),
       btn("list:" + i, "View assets", "btn") + btn("scan:" + i, "New scan", "btn primary"),
@@ -2932,19 +3240,7 @@ function reportData() {
   if (report === "Migration plan")
     return [
       ["System", "Bank target", "Owner", "Shelf life", "Status"],
-      ...systems.map((s, i) => [
-        s,
-        status(i) === "Ready"
-          ? "Complete"
-          : status(i) === "Pending"
-            ? "Not set"
-            : i < 12
-              ? "Dec 2027"
-              : "Jun 2028",
-        people[i % 6],
-        life(i),
-        status(i),
-      ]),
+      ...systems.map((s, i) => [s, bankTarget(i), people[i % 6], life(i), status(i)]),
     ];
   if (report === "Vendor assurance")
     return [
@@ -2967,9 +3263,9 @@ function preview(type) {
       gaps.length +
       " need follow-up. The board should confirm executive ownership (R2) and assign responsibility for missing supplier inventories (R10)."
     : report === "Board readiness"
-      ? "82 of 128 systems are ready for migration. Of 12 open priorities, two are critical. Confirm accountable owners for the payments gateway and core banking remediation. Two priority systems need a data classification. This demo omits QRA-S scores pending validation."
+      ? "128 of 180 registered applications were fully scanned. Of these, 82 cleared the readiness review, 28 completed migration and 22 passed independent verification. Of 12 open priorities, two are critical. Confirm accountable owners for the payments gateway and core banking remediation. Two priority systems need a data classification. This demo omits QRA-S scores pending validation."
       : report === "Migration plan"
-        ? "82 ready · 12 in progress · 25 planned · 9 pending assessment"
+        ? "42 ready · 12 in progress · 37 planned · 9 pending assessment · 6 migrated awaiting review · 22 verified"
         : "Four supplier submissions received. One outstanding CBOM has no risk score.";
   let extras = setu
     ? "<h3>Evidence across eight pillars</h3>" +
@@ -3018,6 +3314,7 @@ function searchResults(s) {
 function action(cmd) {
   const [k, val] = cmd.split(":"),
     i = Number(val);
+  if (overviewAction(k, val, i)) return;
   switch (k) {
     case "nav":
       go(val);
@@ -3051,6 +3348,7 @@ function action(cmd) {
       render();
       break;
     case "pillar":
+      if (page !== "SETU readiness") go("SETU readiness");
       selection = i;
       section = "Recommendations";
       render();
@@ -3120,8 +3418,8 @@ function action(cmd) {
       pop(
         "Meridian Bank",
         details([
-          ["Instance", "Air-gapped"],
-          ["Scope", "128 systems"],
+          ["Instance", "Browser demo"],
+          ["Scope", "180 registered · 128 fully scanned"],
           ["Regulatory pack", "India · v1.2"],
           ["Current snapshot", "24 Mar 2027"],
         ]) + "<p>This prototype uses fictional data and runs entirely in your browser.</p>",
@@ -3240,12 +3538,717 @@ main.addEventListener("pointermove", (e) => {
     date.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) +
     "</b><br>Assessed " +
     series[0][j] +
-    "%<br>Migration ready " +
+    "%<br>Readiness cleared " +
     series[1][j] +
     "%</div>";
 });
 main.addEventListener("pointerleave", () => {
   if ($("#pointer")) $("#pointer").style.display = "none";
+});
+</script>
+<script>// The register includes applications that have not produced a complete scan.
+const register = systems.concat(
+  Array.from(
+    { length: 52 },
+    (_, i) =>
+      domains[i % domains.length] +
+      " " +
+      ["Clearing", "Gateway", "Settlement", "Workspace", "Compliance"][Math.floor(i / domains.length)],
+  ),
+);
+const coverage = ["Fully scanned", "Partial scan", "Access pending", "Vendor pending"];
+const coverageColors = ["#4363ed", "#98afff", "#f5ad43", "#9266e7"];
+const coverageOf = (i) => (i < 128 ? 0 : i < 152 ? 1 : i < 170 ? 2 : 3);
+const registerIds = register.map((_, i) => i);
+const byCoverage = coverage.map((_, c) => registerIds.filter((i) => coverageOf(i) === c));
+const critical = indices.filter((i) => i < 18);
+const longLived = indices.filter((i) => parseInt(life(i)) >= 10);
+const lifetimes = {};
+const unmatched = Array.from({ length: 37 }, (_, i) => ({
+  resource: ["gateway", "service", "worker", "archive"][i % 4] + "-" + (201 + i) + ".demo.internal",
+  suggested: (i * 7) % 128,
+  linked: null,
+}));
+const unmatchedCount = () => unmatched.filter((r) => r.linked === null).length;
+let perspective = "Executive",
+  sourceTab = "Sources",
+  coverageFilter = "All",
+  sourcePage = 0;
+const followUp = [
+  "Document the next reassessment.",
+  "Request access to the missing components.",
+  "Obtain scan authorisation from the application owner.",
+  "Request a signed inventory from the vendor.",
+];
+const summaryGroups = [
+  ["Scanned", indices, "The collector covered all approved sources for each application."],
+  [
+    "Assessed",
+    indices.filter((i) => status(i) !== "Pending"),
+    "An analyst has reviewed the discovery results and recorded an assessment.",
+  ],
+  [
+    "Ready to migrate",
+    indices.filter((i) => !["Pending", "Planned"].includes(status(i))),
+    "The bank has approved a migration path. This includes systems already in transition or finished.",
+  ],
+  [
+    "Migrated",
+    indices.filter((i) => ["Migrated", "Verified"].includes(status(i))),
+    "The technical change is complete. Six systems still need independent review.",
+  ],
+  [
+    "Verified",
+    indices.filter((i) => status(i) === "Verified"),
+    "An independent reviewer has confirmed the change and its supporting evidence.",
+  ],
+  [
+    "Critical systems",
+    critical,
+    "These business-critical systems have migration work outstanding. This is separate from the severity of individual findings.",
+  ],
+  [
+    "Long-lived data",
+    longLived,
+    "Owners report a protection lifetime of at least ten years. Review migration timing and current safeguards for each system. Two systems lack lifetime data.",
+  ],
+  [
+    "Systems awaiting review",
+    indices.filter((i) => status(i) === "Pending"),
+    "The scan is complete but no assessment is on record yet.",
+  ],
+];
+const pct = (a, b) => Math.round((100 * a) / b) + "%";
+function roleHeader() {
+  const technical = perspective === "Technical",
+    audit = perspective === "Compliance";
+  return (
+    title(
+      "Quantum readiness",
+      icon("clock-3", 14) + "Last scan " + last,
+      technical
+        ? exportBtn() + scanBtn()
+        : btn("nav:Onboarding", icon("boxes", 16) + "Data sources", "btn") +
+            btn(
+              audit ? "export:SETU readiness" : "export",
+              icon("file-text", 16) + (audit ? "SETU report" : "Board report"),
+              "btn primary",
+            ),
+    ) +
+    '<div class="viewtabs">' +
+    tabs(["Executive", "Technical", "Compliance"], "view", perspective) +
+    btn("explain", icon("circle-help", 16) + "How to read this view", "textbtn") +
+    "</div>"
+  );
+}
+function overview() {
+  return (
+    roleHeader() +
+    (perspective === "Executive"
+      ? executive()
+      : perspective === "Technical"
+        ? dashboard()
+        : complianceHome())
+  );
+}
+function executive() {
+  const cards = [
+    ["shield-alert", "rose", "Critical systems", critical.length, "Need migration", "cohort:5"],
+    [
+      "clock-3",
+      "amber",
+      "Long-lived data",
+      longLived.length,
+      "Systems protecting data for 10+ years",
+      "cohort:6",
+    ],
+    [
+      "landmark",
+      "blue",
+      "SETU evidence",
+      available() + "<small> / 19</small>",
+      "Applicable recommendations",
+      "nav:SETU readiness",
+    ],
+    [
+      "building-2",
+      "purple",
+      "Vendor CBOMs",
+      vendors.filter((v) => v.length > 3).length + "<small> / " + vendors.length + "</small>",
+      "Suppliers with an inventory",
+      "nav:Vendors",
+    ],
+  ];
+  const actionRows = [
+    ["Approve access to 18 applications", "Scan coverage", 0, "31 Mar 2027", "register:2"],
+    ["Assign an owner for supplier evidence", "SETU · R10", null, "Not set", "rec:9"],
+    ["Review 6 completed migrations", "Independent review", 2, "15 Apr 2027", "review"],
+  ];
+  return (
+    '<div class="metrics execmetrics">' +
+    cards
+      .map(([symbol, color, label, value, sub, cmd]) =>
+        btn(
+          cmd,
+          '<span class="metriclabel"><i class="tint ' +
+            color +
+            '">' +
+            icon(symbol, 18) +
+            "</i>" +
+            label +
+            icon("arrow-up-right", 16) +
+            "</span><strong>" +
+            value +
+            '</strong><span class="sub">' +
+            sub +
+            "</span>",
+          "card metric",
+        ),
+      )
+      .join("") +
+    '</div><div class="execcharts">' +
+    coverageChart() +
+    stageChart() +
+    "</div>" +
+    '<section class="card board"><div class="cardhead"><h2>Decisions for the board</h2>' +
+    btn("export", "Preview report " + icon("arrow-right", 15), "textbtn") +
+    "</div>" +
+    table(
+      ["Action", "Area", "Accountable owner", "Bank target", ""],
+      actionRows.map(([work, area, who, date, cmd]) =>
+        row(["<b>" + work + "</b>", area, who === null ? pill("Unassigned") : owner(who), date], cmd),
+      ),
+    ) +
+    "</section>" +
+    timeline()
+  );
+}
+function coverageChart() {
+  let offset = 0;
+  const slices = byCoverage.map((ids, j) => {
+    const size = (ids.length / register.length) * 100;
+    const slice =
+      '<circle cx="100" cy="100" r="84" pathLength="100" transform="rotate(-90 100 100)" stroke-width="26" fill="none" stroke="' +
+      coverageColors[j] +
+      '" stroke-dasharray="' +
+      (size - 0.6) +
+      " " +
+      (100 - size + 0.6) +
+      '" stroke-dashoffset="' +
+      -offset +
+      '" data-do="register:' +
+      j +
+      '"><title>' +
+      coverage[j] +
+      " · " +
+      ids.length +
+      "</title></circle>";
+    offset += size;
+    return slice;
+  });
+  return (
+    '<section class="card cov"><div class="line"><h2>Scan coverage</h2>' +
+    btn("register:all", "View register " + icon("arrow-right", 15), "textbtn") +
+    '</div><p>180 registered applications</p><div class="breakdown"><div class="ring"><svg viewBox="0 0 200 200" role="img" aria-label="128 of 180 applications fully scanned">' +
+    slices.join("") +
+    "</svg><div><strong>" +
+    pct(systems.length, register.length) +
+    '</strong><p>Fully scanned</p></div></div><div class="key">' +
+    coverage
+      .map((name, j) =>
+        btn(
+          "register:" + j,
+          '<i style="background:' +
+            coverageColors[j] +
+            '"></i>' +
+            name +
+            "<b>" +
+            byCoverage[j].length +
+            "</b>",
+        ),
+      )
+      .join("") +
+    '</div></div><div class="chartnote">' +
+    icon("scan-line", 16) +
+    btn("register:gaps", "52 applications need follow-up " + icon("chevron-right", 15), "textbtn") +
+    "</div></section>"
+  );
+}
+function stageChart() {
+  return (
+    '<section class="card stages"><div class="line"><h2>Migration progress</h2>' +
+    btn("nav:Migration plan", "View plan " + icon("arrow-right", 15), "textbtn") +
+    '</div><p>Each stage includes applications that progressed further.</p><div class="stageset">' +
+    summaryGroups
+      .slice(0, 5)
+      .map(([name, ids, help], j) =>
+        btn(
+          "cohort:" + j,
+          "<span>" +
+            name +
+            '</span><span class="track"><i style="width:' +
+            (100 * ids.length) / register.length +
+            "%;background:" +
+            ["#4563ec", "#5277ec", "#648df4", "#2dbcb2", "#0aa28f"][j] +
+            '"></i></span><b>' +
+            ids.length +
+            "</b><span>" +
+            pct(ids.length, register.length) +
+            "</span>",
+          "stage",
+          name + " · " + help,
+        ),
+      )
+      .join("") +
+    '</div><div class="chartnote">' +
+    icon("shield-check", 17) +
+    "22 of 180 applications independently verified</div></section>"
+  );
+}
+function timeline() {
+  return (
+    '<section class="card milestones"><div class="line"><h2>Migration roadmap</h2>' +
+    btn("milestones", "Track milestones " + icon("arrow-right", 15), "textbtn") +
+    '</div><p>RBI Q-SAFE committee proposal · Bank targets are tracked separately</p><div class="years">' +
+    ["Inventory critical systems", "Migrate priority systems", "Wider adoption"]
+      .map((label, j) => "<div><b>" + (2027 + j) + "</b><p>" + label + "</p></div>")
+      .join("") +
+    "</div></section>"
+  );
+}
+function complianceHome() {
+  const indicators = [
+    [
+      "landmark",
+      "SETU recommendations",
+      "10 of 19 available",
+      "Review evidence across all eight pillars of the RBI committee proposal.",
+      "nav:SETU readiness",
+    ],
+    [
+      "shield-alert",
+      "CERT-In priorities",
+      "12 open findings",
+      "Review the bank’s open findings before mapping them to the advisory.",
+      "nav:Findings",
+    ],
+    [
+      "file-text",
+      "NITI Aayog QRA-S",
+      "Pending validation",
+      "Official assessment results are withheld in this demo.",
+      "qra",
+    ],
+  ];
+  return (
+    '<div class="frameworks">' +
+    indicators
+      .map(([ic, n, s, d, k]) =>
+        btn(
+          k,
+          '<span class="line"><b>' +
+            n +
+            "</b>" +
+            icon(ic) +
+            "</span><strong>" +
+            s +
+            "</strong><p>" +
+            d +
+            "</p>",
+          "card box",
+        ),
+      )
+      .join("") +
+    '</div><div class="line heading"><h2>SETU evidence by pillar</h2>' +
+    btn("gaps", "Review 9 gaps " + icon("arrow-right", 14), "textbtn") +
+    "</div>" +
+    pillarPanel() +
+    timeline()
+  );
+}
+function showCohort(i) {
+  const [name, ids, body] = summaryGroups[i];
+  pop(
+    name + " · " + ids.length,
+    "<p>" +
+      body +
+      "</p><br>" +
+      table(
+        ["Application", "Owner", "Data shelf life", "Migration status", ""],
+        ids.map((j) => row([systems[j], owner(j), life(j), pill(status(j))], "system:" + j)),
+      ),
+    btn("nav:Migration plan", "Open migration plan", "btn primary"),
+    true,
+  );
+}
+function explain() {
+  const copy = {
+    Executive: [
+      [
+        "What is our scope?",
+        "The bank registered 180 applications. A full scan covers every approved source for an application. The 37 initially unmatched resources are tracked separately.",
+      ],
+      [
+        "Where is the risk?",
+        "Critical systems reflect business impact. Data shelf life comes from application owners. A long lifetime calls for a review of how long information must stay protected.",
+      ],
+      [
+        "What counts as progress?",
+        "Migration readiness is an approval to proceed. Verification requires independent evidence after a completed migration. Select a stage to see the applications counted.",
+      ],
+    ],
+    Technical: [
+      [
+        "What did the scan find?",
+        "Inventory totals count individual cryptographic records across 128 fully scanned systems. Algorithm frequency alone cannot establish risk.",
+      ],
+      [
+        "What needs attention?",
+        "Open a finding to inspect its severity, affected system, owner and next action. Exposure and data lifetime inform the review.",
+      ],
+      [
+        "How do the percentages work?",
+        "This trend covers only fully scanned systems. The executive view uses the entire application register. A change of one percentage point is shown as 1 pp.",
+      ],
+    ],
+    Compliance: [
+      [
+        "What is measured?",
+        "Evidence availability for the RBI committee’s SETU proposal. Ten recommendations have evidence. Nine need follow-up. One informational item and one exclusion are outside the denominator.",
+      ],
+      [
+        "Does it certify compliance?",
+        "No. These are sample evidence records. The board must review actual applicability and evidence with the bank’s compliance team.",
+      ],
+    ],
+  };
+  pop(
+    perspective + " view",
+    copy[perspective].map(([a, b]) => "<h3>" + a + "</h3><p>" + b + "</p>").join("<br>"),
+    btn("nav:Onboarding", "Explore data sources " + icon("arrow-right", 15), "textbtn"),
+  );
+}
+
+const cmdbId = (i) => "SYS-" + (1000 + i);
+function onboarding() {
+  return (
+    title(
+      "Asset onboarding",
+      "From the bank’s application register to verified scan coverage",
+      btn("import", icon("download", 16) + "Preview import", "btn primary"),
+    ) +
+    tabs(["Sources", "Register", "Reconciliation"], "source", sourceTab) +
+    (sourceTab === "Sources" ? sourceCards() : sourceRows())
+  );
+}
+function sourceCards() {
+  const cards = [
+    [
+      "server",
+      "Bank application register",
+      "180 applications",
+      "The configuration management database (CMDB) supplies each application’s ID, business owner and criticality.",
+      "register:all",
+      "Browse register",
+    ],
+    [
+      "scan-line",
+      "Scan matching",
+      unmatchedCount() + " unmatched",
+      "Collectors group resources by application ID. Review uncertain matches before linking them to an application.",
+      "source:Reconciliation",
+      "Review matches",
+    ],
+    [
+      "boxes",
+      "Owner questionnaire",
+      Object.keys(lifetimes).length + " awaiting review",
+      "Application owners specify how long data needs protection. Two scanned applications have no confirmed lifetime.",
+      "question:6",
+      "Try questionnaire",
+    ],
+    [
+      "building-2",
+      "Vendor submissions",
+      "4 of 5 received",
+      "A vendor supplies a cryptography bill of materials (CBOM) for its product. The bank checks the submission and links it to an application.",
+      "nav:Vendors",
+      "View vendors",
+    ],
+  ];
+  return (
+    '<div class="sources">' +
+    cards
+      .map(([ic, name, n, copy, cmd, cta]) =>
+        btn(
+          cmd,
+          '<span class="line"><b>' +
+            name +
+            "</b>" +
+            icon(ic, 20) +
+            "</span><strong>" +
+            n +
+            "</strong><p>" +
+            copy +
+            '</p><span class="textbtn">' +
+            cta +
+            icon("arrow-right", 16) +
+            "</span>",
+          "card box",
+        ),
+      )
+      .join("") +
+    '</div><div class="notice">Demo records only. Import previews use sample data. Session changes reset on reload.</div>'
+  );
+}
+function sourceRows() {
+  const apps = sourceTab === "Register";
+  const ids = apps
+    ? registerIds.filter(
+        (i) =>
+          coverageFilter === "All" ||
+          (coverageFilter === "gaps" ? coverageOf(i) > 0 : coverageOf(i) === Number(coverageFilter)),
+      )
+    : unmatched.map((r, i) => i).filter((i) => unmatched[i].linked === null);
+  const size = 10;
+  sourcePage = Math.min(sourcePage, Math.max(0, Math.ceil(ids.length / size) - 1));
+  const start = sourcePage * size;
+  const filterMenu =
+    '<label class="select"><select id="coverage" aria-label="Scan coverage">' +
+    [
+      ["All", "All applications"],
+      ["gaps", "Needs follow-up"],
+      ...coverage.map((name, i) => [String(i), name]),
+    ]
+      .map(
+        ([val, name]) =>
+          '<option value="' +
+          val +
+          '" ' +
+          (val === coverageFilter ? "selected" : "") +
+          ">" +
+          name +
+          "</option>",
+      )
+      .join("") +
+    "</select>" +
+    icon("chevron-down", 16) +
+    "</label>";
+  return (
+    '<section class="card"><div class="cardhead"><h2>' +
+    (apps ? "Applications" : "Unmatched resources") +
+    ' <span class="total">' +
+    ids.length +
+    "</span></h2>" +
+    (apps ? filterMenu : btn("nav:Audit log", "Activity log", "textbtn")) +
+    "</div>" +
+    (ids.length
+      ? table(
+          apps
+            ? ["CMDB ID", "Application", "Owner", "Scan coverage", ""]
+            : ["Resource", "Suggested application", "Owner", ""],
+          ids
+            .slice(start, start + size)
+            .map((i) =>
+              apps
+                ? row([cmdbId(i), register[i], owner(i), pill(coverage[coverageOf(i)])], "entry:" + i)
+                : row(
+                    [unmatched[i].resource, systems[unmatched[i].suggested], owner(unmatched[i].suggested)],
+                    "match:" + i,
+                  ),
+            ),
+        )
+      : '<p class="pad">All resources have been linked.</p>') +
+    '<div class="sourcefoot">' +
+    (start ? btn("paginate:-1", "Previous", "btn") : "") +
+    (ids.length ? start + 1 + "–" + Math.min(start + size, ids.length) + " of " + ids.length : "") +
+    (start + size < ids.length ? btn("paginate:1", "Next", "btn") : "") +
+    "</div></section>"
+  );
+}
+function entry(i) {
+  const c = coverageOf(i);
+  const matches = unmatched.filter((r) => r.linked === i).map((r) => r.resource);
+  pop(
+    register[i],
+    pill(coverage[c]) +
+      details([
+        ["Bank CMDB", cmdbId(i)],
+        ["Owner", owner(i)],
+        ["Business criticality", i < 18 ? "Critical" : "Standard"],
+        [
+          "Evidence",
+          ["Collector snapshot", "Incomplete snapshot", "Access request", "Awaiting vendor file"][c],
+        ],
+        ["Protection lifetime", i < 128 ? life(i) : "Unconfirmed"],
+        ...(lifetimes[i] ? [["Pending owner response", lifetimes[i]]] : []),
+        ...(matches.length ? [["Linked this session", matches.join(", ")]] : []),
+      ]) +
+      "<p>" +
+      followUp[c] +
+      "</p>",
+    btn("question:" + i, "Owner questionnaire", "btn") +
+      (c === 0 ? btn("system:" + i, "View system", "btn primary") : ""),
+  );
+}
+function pick(label, id, items, selected = 0) {
+  return (
+    '<label class="field">' +
+    label +
+    '<select id="' +
+    id +
+    '">' +
+    items
+      .map(
+        (x, i) => '<option value="' + i + '" ' + (selected === i ? "selected" : "") + ">" + x + "</option>",
+      )
+      .join("") +
+    "</select></label>"
+  );
+}
+const imports = ["ServiceNow", "BMC Helix", "CSV"];
+const terms = ["3 years", "5 years", "7 years", "10 years", "12 years", "15 years", "20 years"];
+function overviewAction(k, val, i) {
+  switch (k) {
+    case "view":
+      perspective = val;
+      render();
+      break;
+    case "explain":
+      explain();
+      break;
+    case "cohort":
+      showCohort(i);
+      break;
+    case "review":
+      go("Migration plan", "Migrated");
+      break;
+    case "milestones":
+    case "gaps":
+      go("SETU readiness");
+      section = k === "gaps" ? "Gaps" : "Milestones";
+      render();
+      break;
+    case "qra":
+      pop(
+        "QRA-S assessment",
+        "<p>The scoring method and evidence requirements still need validation. No official QRA-S score is issued by this mock.</p>",
+        btn("close", "Close", "btn"),
+      );
+      break;
+    case "register":
+      go("Onboarding");
+      sourceTab = "Register";
+      coverageFilter = val === "all" ? "All" : val;
+      render();
+      break;
+    case "source":
+      sourceTab = val;
+      coverageFilter = "All";
+      sourcePage = 0;
+      render();
+      break;
+    case "paginate":
+      sourcePage = Math.max(0, sourcePage + i);
+      render();
+      break;
+    case "entry":
+      entry(i);
+      break;
+    case "match":
+      pop(
+        "Review resource match",
+        "<p>" +
+          unmatched[i].resource +
+          " · Suggested by the collector’s service tag. Confirm the application with its owner before linking.</p>" +
+          pick("Application", "linkTo", systems, unmatched[i].suggested) +
+          "<p>A link updates this session’s register. The published scan snapshot stays fixed.</p>",
+        btn("close", "Cancel", "btn") + btn("link:" + i, "Link resource", "btn primary"),
+      );
+      break;
+    case "link": {
+      const j = Number($("#linkTo").value);
+      unmatched[i].linked = j;
+      logs.unshift([
+        "Resource linked",
+        unmatched[i].resource + " → " + systems[j],
+        "Aanya Verma",
+        "This session",
+      ]);
+      modal.close();
+      render();
+      note("Linked to " + systems[j]);
+      break;
+    }
+    case "question":
+      pop(
+        "Owner questionnaire",
+        "<p>Enter the requested protection period for the application’s most sensitive data. An analyst must review it before the dashboard changes.</p>" +
+          pick("Application", "application", register, i) +
+          pick("Protection lifetime", "term", terms, 3),
+        btn("close", "Cancel", "btn") + btn("submitOwner", "Submit for review", "btn primary"),
+      );
+      break;
+    case "submitOwner": {
+      const j = Number($("#application").value);
+      lifetimes[j] = terms[Number($("#term").value)];
+      logs.unshift([
+        "Lifetime submitted",
+        register[j] + " · " + lifetimes[j],
+        people[j % people.length],
+        "This session",
+      ]);
+      render();
+      entry(j);
+      break;
+    }
+    case "import":
+      pop(
+        "Preview register import",
+        "<p>Use a fictional export to review field mapping. No files or connections are required.</p>" +
+          pick("Source format", "format", imports),
+        btn("mapping", "Preview mapping", "btn primary"),
+      );
+      break;
+    case "mapping": {
+      const n = Number($("#format").value);
+      const columns = [
+        ["sys_id", "name", "owned_by", "business_criticality"],
+        ["InstanceId", "Name", "OwnerName", "Priority"],
+        ["app_id", "application", "owner", "criticality"],
+      ][n];
+      pop(
+        imports[n] + " · Sample mapping",
+        table(
+          ["Source field", "Register field"],
+          columns.map((c, j) => row([c, ["CMDB ID", "Application", "Owner", "Criticality"][j]])),
+        ) +
+          "<br><p>180 valid records · 180 existing IDs · No duplicates. This sample matches the current register.</p>",
+        btn("import", "Back", "btn") + btn("confirmImport:" + n, "Confirm preview", "btn primary"),
+      );
+      break;
+    }
+    case "confirmImport":
+      logs.unshift([
+        "Import preview confirmed",
+        imports[i] + " · 180 unchanged",
+        "Aanya Verma",
+        "This session",
+      ]);
+      overviewAction("register", "all");
+      note("180 records matched");
+      break;
+    default:
+      return false;
+  }
+  return true;
+}
+document.addEventListener("change", (e) => {
+  if (e.target.id === "coverage") {
+    coverageFilter = e.target.value;
+    sourcePage = 0;
+    render();
+  }
 });
 shell();
 render();
