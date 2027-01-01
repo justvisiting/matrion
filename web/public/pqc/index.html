@@ -1711,6 +1711,60 @@ dd select {
 .heading {
   margin: 25px 0 16px;
 }
+.framework {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-self: start;
+}
+.framework .box {
+  width: 100%;
+  padding-bottom: 15px;
+}
+.framework .box:hover {
+  background: #f9fbff;
+}
+.framework details {
+  margin: 0 20px;
+  border-top: 1px solid var(--border);
+}
+.framework summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 2px;
+  cursor: pointer;
+  list-style: none;
+}
+.framework summary::-webkit-details-marker {
+  display: none;
+}
+.framework details[open] summary svg {
+  transform: rotate(180deg);
+}
+.framework ul {
+  color: #41516b;
+  margin: 0 0 14px;
+  padding-left: 19px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.framework li::marker {
+  color: var(--blue);
+}
+.framework li + li {
+  margin-top: 9px;
+}
+.framework details button {
+  white-space: normal;
+  text-align: left;
+  margin-bottom: 17px;
+}
+.framework :focus-visible {
+  outline: 2px solid #88a2ff;
+  outline-offset: -3px;
+}
 .frameworks .box,
 .sources .box {
   display: flex;
@@ -3821,42 +3875,77 @@ function complianceHome() {
     [
       "landmark",
       "SETU recommendations",
-      "10 of 19 available",
-      "Review evidence across all eight pillars of the RBI committee proposal.",
+      available() + " of 19 available",
+      "Evidence across eight pillars of the RBI committee proposal.",
       "nav:SETU readiness",
+      [
+        "Confirm the responsible executive and keep the board-approved policy on file.",
+        "Complete the cryptographic inventory for critical services and collect suppliers’ inventories and migration plans.",
+        "Document transition options, review the technology assessment and approve the migration roadmap.",
+        "Attach performance test results and review recent changes in cryptographic use.",
+      ],
+      "gaps",
+      "Review " + gaps.length + " evidence gaps",
     ],
     [
       "shield-alert",
       "CERT-In priorities",
-      "12 open findings",
-      "Review the bank’s open findings before mapping them to the advisory.",
+      sample.length + " open findings",
+      "Bank findings awaiting review against the advisory.",
       "nav:Findings",
+      [
+        "Record each system’s exposure, owner and how long its data needs protection.",
+        "Review public-facing systems and long-lived data first, then signing systems and trust anchors.",
+        "Prioritise internal and partner services next, followed by lower-risk legacy systems.",
+        "Assign each finding an owner and a bank target date. Keep evidence of the verified fix.",
+      ],
+      "nav:Findings",
+      "Review findings",
     ],
     [
       "file-text",
       "NITI Aayog QRA-S",
       "Pending validation",
-      "Official assessment results are withheld in this demo.",
+      "The demo withholds scores until the assessment method is validated.",
       "qra",
+      [
+        "For each application, record the framework version and gather evidence for all 18 assessment inputs.",
+        "Flag missing inputs and withhold incomplete results.",
+        "Before enabling scoring, the product team must document permission and reproduce the scores and priority categories in all eight published examples.",
+        "Report QRA-S separately from the bank’s internal score and CERT-In priorities.",
+      ],
+      "nav:Onboarding",
+      "Review data sources",
     ],
   ];
   return (
     '<div class="frameworks">' +
     indicators
-      .map(([ic, n, s, d, k]) =>
-        btn(
-          k,
-          '<span class="line"><b>' +
-            n +
-            "</b>" +
-            icon(ic) +
-            "</span><strong>" +
-            s +
-            "</strong><p>" +
-            d +
-            "</p>",
-          "card box",
-        ),
+      .map(
+        ([ic, name, value, description, action, points, next, label]) =>
+          '<section class="card framework">' +
+          btn(
+            action,
+            '<span class="line"><b>' +
+              name +
+              "</b>" +
+              icon(ic) +
+              "</span><strong>" +
+              value +
+              "</strong><p>" +
+              description +
+              "</p>",
+            "box",
+          ) +
+          '<details><summary class="textbtn" aria-label="What’s needed for ' +
+          name +
+          '?">What’s needed?' +
+          icon("chevron-down", 16) +
+          "</summary><ul>" +
+          points.map((point) => "<li>" + point + "</li>").join("") +
+          "</ul>" +
+          btn(next, label + icon("arrow-right", 14), "textbtn") +
+          "</details></section>",
       )
       .join("") +
     '</div><div class="line heading"><h2>SETU evidence by pillar</h2>' +
