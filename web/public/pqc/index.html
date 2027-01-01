@@ -1712,6 +1712,7 @@ dd select {
   margin: 25px 0 16px;
 }
 .framework {
+  position: relative;
   display: grid;
   grid-row: span 2;
   grid-template-rows: subgrid;
@@ -1721,6 +1722,46 @@ dd select {
 .framework .box {
   width: 100%;
   padding-bottom: 15px;
+}
+.framework .box .line {
+  justify-content: flex-start;
+  gap: 8px;
+  padding-right: 34px;
+}
+.framework-help {
+  position: absolute;
+  right: 11px;
+  top: 9px;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  color: var(--blue);
+}
+.framework-help:hover {
+  color: #2445bd;
+  background: #eef2ff;
+}
+.compliance-help h3 {
+  margin: 18px 0 12px;
+}
+.compliance-help .checklist {
+  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+.compliance-help .demo-status {
+  background: #f1f5ff;
+  color: #355393;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 550;
+}
+@media (max-width: 530px) {
+  .framework-help {
+    top: 4px;
+    right: 4px;
+  }
 }
 .framework .box:hover {
   background: #f9fbff;
@@ -1743,17 +1784,17 @@ dd select {
 .framework details[open] summary svg {
   transform: rotate(180deg);
 }
-.framework ul {
+.checklist {
   color: #41516b;
   margin: 0 0 14px;
   padding-left: 19px;
   font-size: 13px;
   line-height: 1.5;
 }
-.framework li::marker {
+.checklist li::marker {
   color: var(--blue);
 }
-.framework li + li {
+.checklist li + li {
   margin-top: 9px;
 }
 .framework details button {
@@ -3870,8 +3911,8 @@ function timeline() {
     "</div></section>"
   );
 }
-function complianceHome() {
-  const indicators = [
+function complianceIndicators() {
+  return [
     [
       "landmark",
       "SETU recommendations",
@@ -3918,32 +3959,59 @@ function complianceHome() {
       "Review data sources",
     ],
   ];
+}
+function checklist(points) {
+  return '<ul class="checklist">' + points.map((point) => "<li>" + point + "</li>").join("") + "</ul>";
+}
+function complianceHelp(i) {
+  const [, name, value, description, , points, next, label] = complianceIndicators()[i];
+  pop(
+    name,
+    '<div class="compliance-help"><p>' +
+      description +
+      "</p><h3>What’s needed?</h3>" +
+      checklist(points) +
+      '<p class="demo-status">Demo status · ' +
+      value +
+      "</p></div>",
+    btn(next, label + icon("arrow-right", 16), "btn primary"),
+  );
+}
+function complianceHome() {
   return (
     '<div class="frameworks">' +
-    indicators
+    complianceIndicators()
       .map(
-        ([ic, name, value, description, action, points, next, label]) =>
+        ([ic, name, value, description, action, points, next, label], i) =>
           '<section class="card framework">' +
           btn(
             action,
-            '<span class="line"><b>' +
-              name +
-              "</b>" +
+            '<span class="line">' +
               icon(ic) +
-              "</span><strong>" +
+              "<b>" +
+              name +
+              "</b></span><strong>" +
               value +
               "</strong><p>" +
               description +
               "</p>",
             "box",
           ) +
+          '<button class="iconbtn framework-help" aria-haspopup="dialog" data-do="complianceHelp:' +
+          i +
+          '" aria-label="Help for ' +
+          name +
+          '" title="What’s needed for ' +
+          name +
+          '?">' +
+          icon("circle-help", 19) +
+          "</button>" +
           '<details><summary class="textbtn" aria-label="What’s needed for ' +
           name +
           '?">What’s needed?' +
           icon("chevron-down", 16) +
-          "</summary><ul>" +
-          points.map((point) => "<li>" + point + "</li>").join("") +
-          "</ul>" +
+          "</summary>" +
+          checklist(points) +
           btn(next, label + icon("arrow-right", 14), "textbtn") +
           "</details></section>",
       )
@@ -4217,6 +4285,9 @@ function overviewAction(k, val, i) {
       go("SETU readiness");
       section = k === "gaps" ? "Gaps" : "Milestones";
       render();
+      break;
+    case "complianceHelp":
+      complianceHelp(i);
       break;
     case "qra":
       pop(
